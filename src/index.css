@@ -1,36 +1,56 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
 :root {
-  --bg: #d3ccc0;
-  --text-main: #222222;
-  --text-muted: #555555;
-  --shadow-light: #e8e1d4;
-  --shadow-dark: #afaa9f;
-  
-  --accent-green: #bac5b4;
-  --accent-green-dark: #a2ad9d;
-  --accent-blue: #4a7799;
-  --accent-blue-dark: #3a6280;
-  
-  --neumorph-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
-  --neumorph-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
-  --neumorph-in: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
-  --neumorph-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  --bg-onyx: #070b16;
+  --bg-surface: rgba(15, 23, 42, 0.64);
+  --bg-surface-2: rgba(23, 33, 58, 0.78);
+  --bg-glass: rgba(12, 19, 36, 0.76);
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(245, 185, 66, 0.42);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --copper: #f5b942;
+  --copper-soft: rgba(245, 185, 66, 0.14);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --sage: #34d399;
+  --sage-soft: rgba(52, 211, 153, 0.12);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-onyx);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--bg);
-  color: var(--text-main);
-  line-height: 1.6;
+  background-color: var(--bg-onyx);
+  color: var(--text-primary);
+  line-height: 1.65;
   min-height: 100vh;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -40,8 +60,35 @@ a {
 
 button {
   font-family: inherit;
+  color: inherit;
   border: none;
   background: none;
   cursor: pointer;
-  outline: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: rgba(245, 185, 66, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 185, 66, 0.55);
 }
