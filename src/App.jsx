@@ -18,6 +18,7 @@ import {
   CERTS,
   EXPERIENCE,
   FOCUS_AREAS,
+  NON_TECH,
   PROFILE,
   PROJECTS,
   SKILLS,
@@ -70,6 +71,7 @@ const NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "beyond-tech", label: "Non-Tech" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
@@ -309,7 +311,7 @@ export default function App() {
                   <a
                     href={PROFILE.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="social-square"
                     aria-label="GitHub"
                   >
@@ -318,7 +320,7 @@ export default function App() {
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="social-square"
                     aria-label="LinkedIn"
                   >
@@ -563,12 +565,62 @@ export default function App() {
           </div>
         </section>
 
+        {/* ─── NON-TECH / MANAGEMENT & GROWTH SECTION ─── */}
+        <section id="beyond-tech" className="section">
+          <div className="container reveal">
+            <div className="section-header">
+              <div>
+                <div className="section-kicker">04 — Beyond Tech</div>
+                <h2 className="section-title">
+                  Management, <em>marketing &amp; client growth</em>.
+                </h2>
+              </div>
+              <p className="section-sub">
+                Combining engineering understanding with hands-on leadership, brand
+                management, and client communication.
+              </p>
+            </div>
+
+            <TiltCard maxTilt={3.5} className="nontech-hero-card">
+              <div className="nontech-hero-inner">
+                <div className="nontech-hero-top">
+                  <span className="nontech-status-badge">{NON_TECH.status}</span>
+                  <span className="nontech-company-tag">{NON_TECH.company}</span>
+                </div>
+                <h3 className="nontech-role-title">
+                  {NON_TECH.role} at <em>{NON_TECH.company}</em>
+                </h3>
+                <p className="nontech-summary">{NON_TECH.summary}</p>
+              </div>
+            </TiltCard>
+
+            <div className="nontech-grid">
+              {NON_TECH.pillars.map((pillar) => (
+                <TiltCard key={pillar.title} maxTilt={4.5}>
+                  <div className="nontech-pillar-inner">
+                    <span className="project-num">{pillar.number}</span>
+                    <h3 className="nontech-pillar-title">{pillar.title}</h3>
+                    <p className="nontech-pillar-desc">{pillar.description}</p>
+                    <div className="nontech-tags">
+                      {pillar.tags.map((tag) => (
+                        <span className="skill-chip" key={tag}>
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </TiltCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ─── EXPERIENCE & CERTIFICATIONS ─── */}
         <section id="experience" className="section">
           <div className="container reveal">
             <div className="section-header">
               <div>
-                <div className="section-kicker">04 — Background</div>
+                <div className="section-kicker">05 — Background</div>
                 <h2 className="section-title">
                   Experience &amp; <em>credentials</em>.
                 </h2>
@@ -641,7 +693,7 @@ export default function App() {
           <div className="container reveal">
             <div className="contact-band">
               <div className="contact-copy">
-                <div className="section-kicker">05 — Contact</div>
+                <div className="section-kicker">06 — Contact</div>
                 <h2>
                   Let&apos;s build something <em>meaningful</em> together.
                 </h2>
@@ -663,7 +715,7 @@ export default function App() {
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="social-square"
                   aria-label="LinkedIn"
                 >
@@ -672,7 +724,7 @@ export default function App() {
                 <a
                   href={PROFILE.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="social-square"
                   aria-label="GitHub"
                 >

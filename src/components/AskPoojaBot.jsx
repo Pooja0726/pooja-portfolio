@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, X } from "lucide-react";
 import {
   EXPERIENCE,
+  NON_TECH,
   POOJA_CONTEXT,
   PROFILE,
   PROJECTS,
@@ -26,9 +27,12 @@ function getLocalFallback(question) {
     const p = PROJECTS[1];
     return `• ${p.title} (${p.badge}): ${p.subtitle}\n• Tech Stack: ${p.tags.join(", ")}\n• Paper: ${p.liveUrl}`;
   }
+  if (q.includes("vettrion") || q.includes("manager") || q.includes("marketing") || q.includes("client") || q.includes("non-tech")) {
+    return `• Currently working as ${NON_TECH.role} at ${NON_TECH.company}.\n• ${NON_TECH.summary}\n• Core non-tech strengths: LinkedIn brand management, digital marketing, client handling, and operations.`;
+  }
   if (q.includes("experience") || q.includes("intern") || q.includes("amasqis")) {
     const exp = EXPERIENCE[0];
-    return `• ${exp.role} at ${exp.org} (${exp.period}, ${exp.location}).\n• ${exp.description}\n• Currently pursuing ${PROFILE.degree} at ${PROFILE.university} (CGPA ${PROFILE.cgpa}).`;
+    return `• Currently ${NON_TECH.role} at ${NON_TECH.company} (handling LinkedIn marketing, client relations & operations).\n• Previously ${exp.role} at ${exp.org} (${exp.period}, ${exp.location}).\n• Pursuing ${PROFILE.degree} at ${PROFILE.university} (CGPA ${PROFILE.cgpa}).`;
   }
   if (q.includes("skill") || q.includes("stack") || q.includes("tech")) {
     return SKILLS.slice(0, 4)

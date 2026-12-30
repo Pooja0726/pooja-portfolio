@@ -368,6 +368,8 @@
 }
 
 .hero-actions {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -796,6 +798,101 @@
   border-color: var(--copper);
   color: var(--text-primary);
   transform: translateY(-1px);
+}
+
+/* ─── NON-TECH / MANAGEMENT SECTION ─── */
+.nontech-hero-card {
+  margin-bottom: 24px;
+}
+
+.nontech-hero-inner {
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nontech-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nontech-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: var(--sage);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nontech-company-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--copper);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nontech-role-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nontech-role-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--copper);
+}
+
+.nontech-summary {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 780px;
+}
+
+.nontech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.nontech-pillar-inner {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.nontech-pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+}
+
+.nontech-pillar-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.nontech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 
 /* ─── EXPERIENCE & CERTIFICATIONS ─── */
@@ -1267,7 +1364,8 @@
     grid-template-columns: 1fr;
   }
 
-  .skills-grid {
+  .skills-grid,
+  .nontech-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1287,7 +1385,8 @@
   }
 
   .skills-grid,
-  .projects-grid {
+  .projects-grid,
+  .nontech-grid {
     grid-template-columns: 1fr;
   }
 

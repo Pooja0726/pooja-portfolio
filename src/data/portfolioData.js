@@ -4,9 +4,9 @@ export const PROFILE = {
   role: "AI / ML Engineer & Published Researcher",
   roles: [
     "AI / ML Engineer",
+    "Manager at Vettrion.ai",
     "Published Springer Researcher",
     "Generative AI & RAG Builder",
-    "Full-Stack Developer",
   ],
   location: "Bhopal, MP, India",
   degree: "B.Tech CS (AI-ML)",
@@ -15,7 +15,7 @@ export const PROFILE = {
   batch: "2023 – 2027",
   cgpa: "8.93 / 10",
   email: "sahupooja43890@gmail.com",
-  linkedin: "https://www.linkedin.com/in/pooja-sahu-54b5a7281/",
+  linkedin: "https://www.linkedin.com/in/pooja-sahu-54b5a7281",
   github: "https://github.com/Pooja0726",
   photo: "/photo.jpeg",
   tagline:
@@ -238,11 +238,42 @@ export const CERTS = [
   },
 ];
 
+export const NON_TECH = {
+  role: "Manager",
+  company: "Vettrion.ai",
+  status: "Current Role",
+  summary:
+    "Blending technical fluency with business execution—leading operations, managing Vettrion.ai's official LinkedIn presence, driving digital marketing initiatives, and handling client communications end-to-end.",
+  pillars: [
+    {
+      number: "01",
+      title: "LinkedIn & Brand Marketing",
+      description:
+        "Managing Vettrion.ai's official LinkedIn identity—crafting content strategy, strengthening brand positioning, and growing organic visibility across the AI ecosystem.",
+      tags: ["LinkedIn Management", "Content Strategy", "Brand Positioning", "Digital Marketing"],
+    },
+    {
+      number: "02",
+      title: "Client Handling & Relations",
+      description:
+        "Serving as a trusted point of contact for clients—handling onboarding, requirement alignment, regular updates, and building lasting professional relationships.",
+      tags: ["Client Communication", "Stakeholder Alignment", "Account Handling", "Expectation Management"],
+    },
+    {
+      number: "03",
+      title: "Operations & Leadership",
+      description:
+        "Coordinating workflows across technical and non-technical fronts, keeping deliverables on track, and bridging engineering progress with business goals.",
+      tags: ["Team Coordination", "Workflow Management", "Strategic Execution", "Agile Delivery"],
+    },
+  ],
+};
+
 export const QUICK_PROMPTS = [
   "Tell me about ResearchMind AI",
+  "What does Pooja do at Vettrion.ai?",
   "What is Pooja's Springer publication?",
-  "Summarize her AI/ML experience",
-  "What tech stack does she use?",
+  "Summarize her AI/ML & management experience",
 ];
 
 export const POOJA_CONTEXT = `You are Pooja's AI portfolio assistant. Answer questions about Pooja Sahu concisely and professionally.
@@ -254,8 +285,11 @@ About Pooja Sahu:
 - B.Tech Computer Science (AI-ML) student at VIT Bhopal (2023-2027), CGPA 8.93/10
 - Location: Bhopal, MP, India
 - Email: sahupooja43890@gmail.com
-Experience: AI/ML Intern at Amasqis.ai (Apr 2025 - Sep 2025)
-Skills: Python, Java, C++, SQL, JavaScript, TypeScript, React, Next.js, FastAPI, Spring Boot, TensorFlow, Keras, Django, Flutter, Streamlit, Pandas, NumPy, Scikit-learn, GCP, AWS, Docker.
+- LinkedIn: https://www.linkedin.com/in/pooja-sahu-54b5a7281
+Experience:
+- Current: Manager at Vettrion.ai (Non-Tech / Management): Manages Vettrion.ai's official LinkedIn account, digital marketing & brand presence, client handling, and operations.
+- AI/ML Intern at Amasqis.ai (Apr 2025 - Sep 2025)
+Skills: Python, Java, C++, SQL, JavaScript, TypeScript, React, Next.js, FastAPI, Spring Boot, TensorFlow, Keras, Django, Flutter, Streamlit, Pandas, NumPy, Scikit-learn, GCP, AWS, Docker, LinkedIn Marketing, Client Management, Operations.
 Projects:
 - ResearchMind AI: Full-stack AI research platform (React, FastAPI, ChromaDB, RAG, LLaMA 3.3 70B)
 - Facial Expression Recognition: Hybrid emotion recognition model (VGG16 + SVM, 84.40% accuracy). Published in Springer proceedings (WCSC 2025).
