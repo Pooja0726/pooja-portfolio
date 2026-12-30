@@ -1,6 +1,42 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, X } from "lucide-react";
-import { POOJA_CONTEXT, QUICK_PROMPTS } from "../data/portfolioData";
+import {
+  EXPERIENCE,
+  POOJA_CONTEXT,
+  PROFILE,
+  PROJECTS,
+  QUICK_PROMPTS,
+  SKILLS,
+} from "../data/portfolioData";
+
+const GROQ_MODELS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"];
+
+function cleanModelReply(text) {
+  if (!text) return "";
+  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+}
+
+function getLocalFallback(question) {
+  const q = question.toLowerCase();
+  if (q.includes("researchmind")) {
+    const p = PROJECTS[0];
+    return `• ${p.title}: ${p.subtitle}\n• Tech Stack: ${p.tags.join(", ")}\n• Live Demo: ${p.liveUrl}`;
+  }
+  if (q.includes("springer") || q.includes("publication") || q.includes("facial")) {
+    const p = PROJECTS[1];
+    return `• ${p.title} (${p.badge}): ${p.subtitle}\n• Tech Stack: ${p.tags.join(", ")}\n• Paper: ${p.liveUrl}`;
+  }
+  if (q.includes("experience") || q.includes("intern") || q.includes("amasqis")) {
+    const exp = EXPERIENCE[0];
+    return `• ${exp.role} at ${exp.org} (${exp.period}, ${exp.location}).\n• ${exp.description}\n• Currently pursuing ${PROFILE.degree} at ${PROFILE.university} (CGPA ${PROFILE.cgpa}).`;
+  }
+  if (q.includes("skill") || q.includes("stack") || q.includes("tech")) {
+    return SKILLS.slice(0, 4)
+      .map((s) => `• ${s.title}: ${s.pills.join(", ")}`)
+      .join("\n");
+  }
+  return `• Pooja Sahu is a ${PROFILE.degree} student at ${PROFILE.universityShort} (CGPA ${PROFILE.cgpa}) and former AI/ML Intern at Amasqis.ai.\n• Key projects include ResearchMind AI, a Springer-published Facial Expression Recognition model (84.40% accuracy), Pace Time Planner, and Smart Parking System.\n• Reach her directly at ${PROFILE.email}.`;
+}
 
 export default function AskPoojaBot({ open, setOpen }) {
   const [messages, setMessages] = useState([
@@ -17,19 +53,9 @@ export default function AskPoojaBot({ open, setOpen }) {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open, loading]);
 
-  async function sendMessage(presetText) {
-    const userText = (presetText ?? input).trim();
-    if (!userText || loading) return;
-
-    setInput("");
-    setMessages((prev) => [...prev, { role: "user", text: userText }]);
-    setLoading(true);
-
-    try {
-      const apiKey = import.meta.env.VITE_GROQ_API_KEY;
-      let reply = "";
-
-      if (apiKey) {
+  async function callGroqDirect(apiKey, historyMessages) {
+    for (const model of GROQ_MODELS) {
+      try {
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
@@ -37,37 +63,68 @@ export default function AskPoojaBot({ open, setOpen }) {
             Authorization: `Bearer ${apiKey}`,
           },
           body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
-            messages: [
-              { role: "system", content: POOJA_CONTEXT },
-              { role: "user", content: userText },
-            ],
+            model,
+            max_tokens: 512,
+            messages: historyMessages,
           }),
         });
+        if (!res.ok) continue;
         const data = await res.json();
-        reply = data.choices?.[0]?.message?.content || "";
-      } else {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            messages: [
-              { role: "system", content: POOJA_CONTEXT },
-              { role: "user", content: userText },
-            ],
-          }),
-        });
-        const data = await res.json();
-        reply = data.choices?.[0]?.message?.content || "";
+        const text = cleanModelReply(data.choices?.[0]?.message?.content);
+        if (text) return text;
+      } catch {
+        // try next model
+      }
+    }
+    return "";
+  }
+
+  async function sendMessage(presetText) {
+    const userText = (presetText ?? input).trim();
+    if (!userText || loading) return;
+
+    setInput("");
+    const nextMessages = [...messages, { role: "user", text: userText }];
+    setMessages(nextMessages);
+    setLoading(true);
+
+    const apiHistory = [
+      { role: "system", content: POOJA_CONTEXT },
+      ...nextMessages.slice(-6).map((m) => ({
+        role: m.role === "assistant" ? "assistant" : "user",
+        content: m.text,
+      })),
+    ];
+
+    try {
+      const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+      let reply = "";
+
+      if (apiKey) {
+        reply = await callGroqDirect(apiKey, apiHistory);
+      }
+
+      if (!reply) {
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: apiHistory }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            reply = cleanModelReply(data.choices?.[0]?.message?.content);
+          }
+        } catch {
+          // fall through to local fallback
+        }
       }
 
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          text:
-            reply ||
-            "I couldn't reach the AI service right now, but you can reach Pooja directly at sahupooja43890@gmail.com!",
+          text: reply || getLocalFallback(userText),
         },
       ]);
     } catch {
@@ -75,7 +132,7 @@ export default function AskPoojaBot({ open, setOpen }) {
         ...prev,
         {
           role: "assistant",
-          text: "Something went wrong connecting to the AI service. Feel free to email Pooja directly at sahupooja43890@gmail.com!",
+          text: getLocalFallback(userText),
         },
       ]);
     } finally {
@@ -107,7 +164,7 @@ export default function AskPoojaBot({ open, setOpen }) {
               <div>
                 <div className="ask-title">Ask Pooja AI</div>
                 <div className="ask-subtitle">
-                  <span className="status-dot-sm" /> Powered by LLaMA · Online
+                  <span className="status-dot-sm" /> AI Portfolio Assistant · Online
                 </div>
               </div>
             </div>
