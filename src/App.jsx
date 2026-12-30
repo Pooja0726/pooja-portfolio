@@ -399,7 +399,7 @@ export default function App() {
                     <p>
                       I am a <strong>B.Tech Computer Science (AI-ML)</strong> student at{" "}
                       <strong>Vellore Institute of Technology, Bhopal</strong> with an{" "}
-                      <strong>8.93 / 10 CGPA</strong>. My focus lies in combining deep
+                      <strong>8.98 / 10 CGPA</strong>. My focus lies in combining deep
                       learning research with clean software engineering to ship tools people
                       actually use.
                     </p>

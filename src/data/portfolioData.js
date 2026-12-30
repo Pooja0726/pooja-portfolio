@@ -13,7 +13,7 @@ export const PROFILE = {
   university: "Vellore Institute of Technology, Bhopal",
   universityShort: "VIT Bhopal",
   batch: "2023 – 2027",
-  cgpa: "8.93 / 10",
+  cgpa: "8.98 / 10",
   email: "sahupooja43890@gmail.com",
   linkedin: "https://www.linkedin.com/in/pooja-sahu-54b5a7281",
   github: "https://github.com/Pooja0726",
@@ -23,7 +23,7 @@ export const PROFILE = {
 };
 
 export const STATS = [
-  { value: "8.93", suffix: "/10", label: "B.Tech CGPA" },
+  { value: "8.98", suffix: "/10", label: "B.Tech CGPA" },
   { value: "100", suffix: "+", label: "LeetCode Solved" },
   { value: "84.4%", suffix: "", label: "Springer Model Acc." },
   { value: "4", suffix: "+", label: "Live Deployed Apps" },
@@ -189,7 +189,7 @@ export const EXPERIENCE = [
     period: "Sep 2023 – Aug 2027",
     description:
       "Specializing in Artificial Intelligence & Machine Learning with strong foundations in Deep Learning, Computer Vision, Algorithms, and Cloud Systems.",
-    metric: "CGPA: 8.93 / 10",
+    metric: "CGPA: 8.98 / 10",
   },
 ];
 
@@ -282,7 +282,7 @@ STRICT FORMATTING RULES:
 - Never use markdown tables, numbered lists with pipes, or headers like "# Title"
 - Keep answers short — 3 to 5 bullet points max.
 About Pooja Sahu:
-- B.Tech Computer Science (AI-ML) student at VIT Bhopal (2023-2027), CGPA 8.93/10
+- B.Tech Computer Science (AI-ML) student at VIT Bhopal (2023-2027), CGPA 8.98/10
 - Location: Bhopal, MP, India
 - Email: sahupooja43890@gmail.com
 - LinkedIn: https://www.linkedin.com/in/pooja-sahu-54b5a7281
